@@ -8,7 +8,7 @@
 <meta property="og:title" content="Chetan Kenchgoudar, software developer">
 <meta property="og:description" content="Billing, inventory and pharmacy software, from the database to the counter. Open to internships.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#e4ebe3">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
 <main id="main">
   <section class="hero wrap">
     <div class="intro">
-      <h1>I build software for the shop counter.</h1>
+      <h1><span>Hi, I'm Chetan.</span> I build software for the shop counter.</h1>
       <p class="lead">Billing, stock, expiry dates, prescriptions. I'm a computer science student in Kolhapur, India, and I'm looking for a software development internship.</p>
       <p class="actions">
         <a class="button" href="#contact">Get in touch</a>
@@ -38,26 +38,17 @@
       </p>
     </div>
 
-    <div class="receipt">
-      <p class="receipt-head">Chetan Kenchgoudar<br>Kolhapur, India</p>
-      <ul>
-        <li><a href="#smart"><span>S-Mart retail system</span><span>Rust, C#</span></a></li>
-        <li><a href="#medical"><span>AI medical shop</span><span>Node.js</span></a></li>
-        <li><a href="#expiry"><span>Expiry tracker</span><span>Flutter</span></a></li>
-        <li><a href="#rice"><span>Rice shop pricing</span><span>Flask</span></a></li>
-        <li><a href="#forecast"><span>Sales forecasting</span><span>Python</span></a></li>
-        <li><a href="#summary"><span>File summary app</span><span>Flutter</span></a></li>
-      </ul>
-      <p class="total"><span>Projects</span><span>6</span></p>
-      <div class="barcode"><svg viewBox="0 0 147 40" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="Barcode that reads CHETAN"><path d="M10 0h1v40h-1zM14 0h1v40h-1zM16 0h3v40h-3zM20 0h3v40h-3zM24 0h1v40h-1zM26 0h3v40h-3zM30 0h3v40h-3zM34 0h1v40h-1zM38 0h1v40h-1zM40 0h1v40h-1zM42 0h3v40h-3zM46 0h1v40h-1zM48 0h1v40h-1zM52 0h3v40h-3zM56 0h1v40h-1zM58 0h3v40h-3zM62 0h1v40h-1zM64 0h3v40h-3zM70 0h1v40h-1zM72 0h1v40h-1zM74 0h1v40h-1zM76 0h1v40h-1zM78 0h3v40h-3zM82 0h3v40h-3zM88 0h1v40h-1zM90 0h3v40h-3zM94 0h1v40h-1zM96 0h1v40h-1zM100 0h1v40h-1zM102 0h3v40h-3zM106 0h1v40h-1zM108 0h1v40h-1zM110 0h3v40h-3zM114 0h1v40h-1zM118 0h3v40h-3zM122 0h1v40h-1zM126 0h1v40h-1zM128 0h3v40h-3zM132 0h3v40h-3zM136 0h1v40h-1z"/></svg></div>
-      <p class="hint">A real barcode. Try scanning it.</p>
+    <div class="portrait">
+      <img src="photo.jpg" width="600" height="708" alt="Chetan Kenchgoudar, wearing glasses and a sage green blazer">
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
   <section id="projects" class="wrap">
     <h2>Projects</h2>
+    <div class="grid">
 
-    <article id="smart" class="big">
+    <article id="smart">
       <div>
         <h3>S-Mart</h3>
         <p class="what">A billing and stock system for local marts, supermarkets and wholesalers.</p>
@@ -73,7 +64,7 @@
       </dl>
     </article>
 
-    <article id="medical" class="big">
+    <article id="medical">
       <div>
         <h3>AI medical shop</h3>
         <p class="what">A pharmacy system where customers order medicine by chatting.</p>
@@ -88,7 +79,6 @@
       </dl>
     </article>
 
-    <div class="small-grid">
       <article id="expiry">
         <h3>Expiry tracker</h3>
         <p>A mobile app that stores products with their expiry dates and sends a reminder on the phone.</p>
@@ -115,13 +105,14 @@
   </section>
 
   <section id="about" class="wrap about">
-    <img src="photo.jpg" width="600" height="708" alt="Chetan Kenchgoudar, wearing glasses and a sage green blazer">
     <div>
       <h2>About</h2>
       <p class="lead">I like problems you can see working: a bill that prints, a stock count that matches the shelf.</p>
       <h3>Education</h3>
       <p><strong>B.Tech, Computer Science Engineering</strong><br>Sanjay Ghodawat University, Kolhapur. June 2023 to present. CGPA 7.54.</p>
       <p><strong>Higher secondary</strong><br>Shri Ramrao Vidaya Mandir High School &amp; Junior College, Jath.</p>
+    </div>
+    <div>
       <h3>Tools I work with</h3>
       <dl class="parts">
         <div><dt>Languages</dt><dd>Python, Java, C, C++, Dart</dd></div>
@@ -144,12 +135,15 @@
 <script>
   const copy = document.getElementById('copy');
   copy.addEventListener('click', async () => {
+    let copied = true;
     try {
       await navigator.clipboard.writeText('chetankenchgoudar35@gmail.com');
-      copy.textContent = 'Email copied';
     } catch {
-      copy.textContent = 'Copy failed, select it above';
+      // Clipboard access blocked: select the address on the page and copy that
+      getSelection().selectAllChildren(document.querySelector('.email'));
+      copied = document.execCommand('copy');
     }
+    copy.textContent = copied ? 'Email copied' : 'Email selected, press copy';
     setTimeout(() => { copy.textContent = 'Copy email'; }, 2500);
   });
 </script>
